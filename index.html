@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<!-- saved from url=(0051)file:///C:/Users/RFDEZ/Downloads/partes-obra_2.html -->
+<html lang="es"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Partes de Trabajo · Madrid</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:#f4f5f7;color:#1a1a1a;font-size:15px}
+.header{background:#1a56a0;color:#fff;padding:14px 16px;display:flex;align-items:center;gap:12px;position:sticky;top:0;z-index:100}
+.header-icon{width:36px;height:36px;background:rgba(255,255,255,0.2);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:18px}
+.header h1{font-size:16px;font-weight:600}
+.header p{font-size:12px;opacity:0.8}
+.tabs{display:flex;background:#fff;border-bottom:1px solid #e5e7eb;position:sticky;top:64px;z-index:99}
+.tab{flex:1;padding:12px 8px;font-size:13px;font-weight:500;text-align:center;cursor:pointer;color:#6b7280;border:none;background:none;border-bottom:2px solid transparent}
+.tab.active{color:#1a56a0;border-bottom-color:#1a56a0}
+.page{display:none}
+.page.active{display:block}
+.section{background:#fff;margin:12px;border-radius:10px;padding:16px;box-shadow:0 1px 3px rgba(0,0,0,0.06)}
+.section-title{font-size:11px;font-weight:600;color:#9ca3af;text-transform:uppercase;letter-spacing:0.05em;margin-bottom:12px}
+.field{margin-bottom:14px}
+.field:last-child{margin-bottom:0}
+.field label{display:block;font-size:13px;color:#374151;margin-bottom:5px;font-weight:500}
+.field label .req{color:#ef4444;margin-left:2px}
+.field input,.field select,.field textarea{width:100%;padding:10px 12px;border:1px solid #d1d5db;border-radius:8px;font-size:15px;color:#1a1a1a;background:#fff;appearance:none;-webkit-appearance:none}
+.field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:#1a56a0;box-shadow:0 0 0 3px rgba(26,86,160,0.1)}
+.field textarea{resize:vertical;min-height:80px}
+.field-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.btn-submit{width:100%;padding:14px;background:#1a56a0;color:#fff;border:none;border-radius:10px;font-size:16px;font-weight:600;cursor:pointer;margin-top:4px;display:flex;align-items:center;justify-content:center;gap:8px}
+.btn-submit:active{background:#154d91}
+.btn-submit:disabled{background:#9ca3af;cursor:not-allowed}
+.toast{position:fixed;top:16px;left:50%;transform:translateX(-50%);background:#065f46;color:#fff;padding:10px 20px;border-radius:24px;font-size:14px;font-weight:500;z-index:999;display:none;white-space:nowrap;box-shadow:0 4px 12px rgba(0,0,0,0.15)}
+.toast.error{background:#991b1b}
+.toast.show{display:block}
+.stats{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin:12px;margin-bottom:0}
+.stat{background:#fff;border-radius:10px;padding:12px;text-align:center;box-shadow:0 1px 3px rgba(0,0,0,0.06)}
+.stat-val{font-size:24px;font-weight:700;color:#1a56a0}
+.stat-label{font-size:11px;color:#9ca3af;margin-top:2px}
+.toolbar{display:flex;gap:8px;margin:12px;margin-bottom:0}
+.btn-dl{flex:1;padding:10px;background:#fff;color:#1a1a1a;border:1px solid #d1d5db;border-radius:8px;font-size:13px;font-weight:500;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px}
+.btn-dl:active{background:#f3f4f6}
+.filter-bar{margin:12px;margin-bottom:0}
+.filter-bar select{width:100%;padding:9px 12px;border:1px solid #d1d5db;border-radius:8px;font-size:14px;background:#fff}
+.partes-list{margin:10px 12px 24px}
+.parte-card{background:#fff;border-radius:10px;padding:14px;margin-bottom:8px;box-shadow:0 1px 3px rgba(0,0,0,0.06);border-left:4px solid #1a56a0}
+.parte-card.calzada{border-left-color:#f59e0b}
+.parte-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:6px}
+.parte-dir{font-size:15px;font-weight:600;color:#111}
+.parte-fecha{font-size:12px;color:#9ca3af;white-space:nowrap;margin-left:8px}
+.parte-info{font-size:13px;color:#6b7280;margin-bottom:4px}
+.badges{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.badge{font-size:11px;padding:3px 8px;border-radius:12px;font-weight:500}
+.badge-acera{background:#dbeafe;color:#1e40af}
+.badge-calzada{background:#fef3c7;color:#92400e}
+.badge-material{background:#f3f4f6;color:#374151}
+.badge-equipo{background:#d1fae5;color:#065f46}
+.empty{text-align:center;padding:48px 16px;color:#9ca3af}
+.empty-icon{font-size:48px;margin-bottom:12px}
+.empty p{font-size:14px}
+.loading{text-align:center;padding:32px;color:#9ca3af;font-size:14px}
+.operario-select{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:6px}
+.op-btn{padding:10px 8px;border:1px solid #d1d5db;border-radius:8px;font-size:13px;cursor:pointer;background:#fff;text-align:center;font-weight:500;color:#374151}
+.op-btn.selected{background:#1a56a0;color:#fff;border-color:#1a56a0}
+.medidas-hint{font-size:12px;color:#9ca3af;margin-top:3px}
+.parte-card.pendiente{opacity:0.7}
+.delete-btn{background:none;border:none;color:#ef4444;font-size:18px;cursor:pointer;padding:2px 6px;float:right;line-height:1}
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-icon">🏗️</div>
+  <div>
+    <h1>Partes de trabajo</h1>
+    <p>Asfaltos y Pavimentos · Madrid</p>
+  </div>
+</div>
+
+<div class="tabs">
+  <button class="tab active" onclick="showPage(&#39;nuevo&#39;,this)">➕ Nuevo parte</button>
+  <button class="tab" onclick="showPage(&#39;partes&#39;,this)">📋 Partes</button>
+  <button class="tab" onclick="showPage(&#39;admin&#39;,this)">🖥️ Oficina</button>
+</div>
+
+<div id="toast" class="toast"></div>
+
+<!-- NUEVO PARTE -->
+<div id="page-nuevo" class="page active">
+  <div class="section">
+    <div class="section-title">¿Quién envía el parte?</div>
+    <div class="field">
+      <label>Equipo <span class="req">*</span></label>
+      <select id="f-equipo">
+        <option value="">— Selecciona tu equipo —</option>
+        <option>M1</option><option>M2</option><option>M3</option>
+        <option>M4</option><option>M5</option><option>M6</option>
+        <option>M7</option><option>M8</option><option>M9</option>
+        <option>M10</option><option>M11</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">Fecha y ubicación</div>
+    <div class="field">
+      <label>Fecha de actuación <span class="req">*</span></label>
+      <input type="date" id="f-fecha">
+    </div>
+    <div class="field-row">
+      <div class="field">
+        <label>Acera / Calzada <span class="req">*</span></label>
+        <select id="f-acera">
+          <option value="">—</option>
+          <option value="A">A — Acera</option>
+          <option value="C">C — Calzada</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>Distrito <span class="req">*</span></label>
+        <select id="f-distrito">
+          <option value="">—</option>
+          <option>CENTRO</option>
+          <option>ARGANZUELA</option>
+          <option>TETUAN</option>
+          <option>CHAMBERI</option>
+        </select>
+      </div>
+    </div>
+    <div class="field-row">
+      <div class="field">
+        <label>Vía <span class="req">*</span></label>
+        <select id="f-via">
+          <option value="">—</option>
+          <option>CL</option><option>AV</option><option>PZ</option>
+          <option>CR</option><option>GL</option><option>PS</option><option>RD</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>Número</label>
+        <input type="number" id="f-num" placeholder="0" min="0">
+      </div>
+    </div>
+    <div class="field">
+      <label>Dirección <span class="req">*</span></label>
+      <input type="text" id="f-dir" placeholder="Nombre de la calle">
+    </div>
+    <div class="field">
+      <label>Situación</label>
+      <input type="text" id="f-sit" placeholder="Ej: farola 215, esquina con…">
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">Medidas</div>
+    <div class="field-row">
+      <div class="field">
+        <label>Total m² acera</label>
+        <input type="number" id="f-m2" placeholder="0.00" step="0.01" min="0">
+      </div>
+      <div class="field">
+        <label>Total ml bordillo</label>
+        <input type="number" id="f-ml" placeholder="0.00" step="0.01" min="0">
+      </div>
+    </div>
+    <div class="field-row">
+      <div class="field">
+        <label>Aglomerado</label>
+        <input type="number" id="f-aglom" placeholder="0.00" step="0.01" min="0">
+      </div>
+      <div class="field">
+        <label>Otros</label>
+        <input type="text" id="f-otros" placeholder="—">
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">Material</div>
+    <div class="field">
+      <label>Material utilizado <span class="req">*</span></label>
+      <select id="f-material">
+        <option value="">— Selecciona —</option>
+        <option>LOSETA 15X15</option>
+        <option>LOSETA 21X21</option>
+        <option>BOTONES 20X20</option>
+        <option>BOTONES 30X30</option>
+        <option>BOTONES 40X40</option>
+        <option>ACANALADA 30X30</option>
+        <option>ACANALADA 40X40</option>
+        <option value="_otro">Otro (especificar)</option>
+      </select>
+    </div>
+    <div class="field" id="material-otro-wrap" style="display:none">
+      <label>Especifica el material</label>
+      <input type="text" id="f-material-otro" placeholder="Nombre del material">
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">Observaciones</div>
+    <div class="field">
+      <textarea id="f-obs" placeholder="Cualquier detalle relevante…"></textarea>
+    </div>
+  </div>
+
+  <div style="margin:0 12px 32px">
+    <button class="btn-submit" id="btn-enviar" onclick="enviarParte()">
+      📤 Enviar parte
+    </button>
+  </div>
+</div>
+
+<!-- PARTES ENVIADOS (vista operario) -->
+<div id="page-partes" class="page">
+  <div class="stats">
+    <div class="stat"><div class="stat-val" id="st-total">0</div><div class="stat-label">Total</div></div>
+    <div class="stat"><div class="stat-val" id="st-hoy">0</div><div class="stat-label">Hoy</div></div>
+    <div class="stat"><div class="stat-val" id="st-semana">0</div><div class="stat-label">Semana</div></div>
+  </div>
+  <div class="filter-bar" style="margin-top:10px">
+    <select id="filtro-equipo" onchange="renderPartes()">
+      <option value="">Todos los equipos</option>
+      <option>M1</option><option>M2</option><option>M3</option>
+      <option>M4</option><option>M5</option><option>M6</option>
+      <option>M7</option><option>M8</option><option>M9</option>
+      <option>M10</option><option>M11</option>
+    </select>
+  </div>
+  <div class="partes-list" id="partes-list">
+    <div class="loading">Cargando partes…</div>
+  </div>
+</div>
+
+<!-- OFICINA -->
+<div id="page-admin" class="page">
+  <div class="stats" style="grid-template-columns:1fr 1fr 1fr">
+    <div class="stat"><div class="stat-val" id="adm-total">0</div><div class="stat-label">Total partes</div></div>
+    <div class="stat"><div class="stat-val" id="adm-hoy">0</div><div class="stat-label">Hoy</div></div>
+    <div class="stat"><div class="stat-val" id="adm-semana">0</div><div class="stat-label">Esta semana</div></div>
+  </div>
+  <div class="toolbar">
+    <button class="btn-dl" onclick="descargarExcel()">⬇️ Descargar Excel</button>
+  </div>
+  <div class="filter-bar" style="margin-top:8px">
+    <select id="adm-filtro" onchange="renderAdmin()">
+      <option value="">Todos los equipos</option>
+      <option>M1</option><option>M2</option><option>M3</option>
+      <option>M4</option><option>M5</option><option>M6</option>
+      <option>M7</option><option>M8</option><option>M9</option>
+      <option>M10</option><option>M11</option>
+    </select>
+  </div>
+  <div class="partes-list" id="admin-list">
+    <div class="loading">Cargando…</div>
+  </div>
+</div>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+import { getFirestore, collection, addDoc, onSnapshot, query, orderBy, serverTimestamp, deleteDoc, doc } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyChb2KE0V-IgzvN6KOfvT1QwVHM3asp25w",
+  authDomain: "partes-de-obra---madrid.firebaseapp.com",
+  projectId: "partes-de-obra---madrid",
+  storageBucket: "partes-de-obra---madrid.firebasestorage.app",
+  messagingSenderId: "15431765881",
+  appId: "1:15431765881:web:a97211bfcbbd5bc772e9a8"
+};
+
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+
+let todosPartes = [];
+
+const hoyStr = () => new Date().toISOString().split('T')[0];
+const semanaStr = () => { const d = new Date(); d.setDate(d.getDate()-7); return d.toISOString().split('T')[0]; };
+
+function toast(msg, tipo) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.className = 'toast show' + (tipo === 'error' ? ' error' : '');
+  setTimeout(() => t.className = 'toast', 3000);
+}
+
+window.showPage = function(p, btn) {
+  document.querySelectorAll('.page').forEach(el => el.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(el => el.classList.remove('active'));
+  document.getElementById('page-' + p).classList.add('active');
+  if (btn) btn.classList.add('active');
+  if (p === 'partes') renderPartes();
+  if (p === 'admin') renderAdmin();
+}
+
+document.getElementById('f-material').addEventListener('change', function() {
+  document.getElementById('material-otro-wrap').style.display = this.value === '_otro' ? 'block' : 'none';
+});
+
+document.getElementById('f-fecha').value = hoyStr();
+
+window.enviarParte = async function() {
+  const equipo = document.getElementById('f-equipo').value;
+  const fecha = document.getElementById('f-fecha').value;
+  const acera = document.getElementById('f-acera').value;
+  const distrito = document.getElementById('f-distrito').value;
+  const via = document.getElementById('f-via').value;
+  const dir = document.getElementById('f-dir').value.trim();
+  let material = document.getElementById('f-material').value;
+  if (material === '_otro') material = document.getElementById('f-material-otro').value.trim();
+
+  if (!equipo || !fecha || !acera || !distrito || !via || !dir || !material) {
+    toast('Rellena todos los campos obligatorios (*)', 'error'); return;
+  }
+
+  const btn = document.getElementById('btn-enviar');
+  btn.disabled = true; btn.textContent = 'Enviando…';
+
+  try {
+    await addDoc(collection(db, 'partes'), {
+      EQUIPO: equipo,
+      'FECHA ACTUACION': fecha,
+      'ACERA/CALZADA': acera,
+      DISTRITO: distrito,
+      VIA: via,
+      DIRRECION: dir,
+      'nº': document.getElementById('f-num').value || '',
+      SITUACION: document.getElementById('f-sit').value.trim(),
+      'TOTAL M2 ACERA': document.getElementById('f-m2').value || '',
+      'TOTAL ML BORDILLO': document.getElementById('f-ml').value || '',
+      AGLOMERADO: document.getElementById('f-aglom').value || '',
+      OTROS: document.getElementById('f-otros').value.trim(),
+      MATERIAL: material,
+      OBSERVACIONES: document.getElementById('f-obs').value.trim(),
+      timestamp: serverTimestamp()
+    });
+    toast('✅ Parte enviado correctamente');
+    limpiarForm();
+  } catch(e) {
+    toast('Error al enviar. Comprueba la conexión.', 'error');
+    console.error(e);
+  }
+  btn.disabled = false; btn.textContent = '📤 Enviar parte';
+}
+
+function limpiarForm() {
+  ['f-equipo','f-acera','f-distrito','f-via','f-material'].forEach(id => document.getElementById(id).value = '');
+  ['f-dir','f-num','f-sit','f-m2','f-ml','f-aglom','f-otros','f-material-otro','f-obs'].forEach(id => document.getElementById(id).value = '');
+  document.getElementById('material-otro-wrap').style.display = 'none';
+  document.getElementById('f-fecha').value = hoyStr();
+  window.scrollTo(0,0);
+}
+
+const q = query(collection(db, 'partes'), orderBy('timestamp', 'desc'));
+onSnapshot(q, snap => {
+  todosPartes = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+  actualizarStats();
+});
+
+function actualizarStats() {
+  const hoy = hoyStr(), sem = semanaStr();
+  const total = todosPartes.length;
+  const hoyCount = todosPartes.filter(p => p['FECHA ACTUACION'] === hoy).length;
+  const semCount = todosPartes.filter(p => p['FECHA ACTUACION'] >= sem).length;
+  document.getElementById('st-total').textContent = total;
+  document.getElementById('st-hoy').textContent = hoyCount;
+  document.getElementById('st-semana').textContent = semCount;
+  document.getElementById('adm-total').textContent = total;
+  document.getElementById('adm-hoy').textContent = hoyCount;
+  document.getElementById('adm-semana').textContent = semCount;
+  if (document.getElementById('page-partes').classList.contains('active')) renderPartes();
+  if (document.getElementById('page-admin').classList.contains('active')) renderAdmin();
+}
+
+window.renderPartes = function() {
+  const filtro = document.getElementById('filtro-equipo').value;
+  const lista = filtro ? todosPartes.filter(p => p.EQUIPO === filtro) : todosPartes;
+  const el = document.getElementById('partes-list');
+  if (lista.length === 0) { el.innerHTML = '<div class="empty"><div class="empty-icon">📭</div><p>No hay partes aún</p></div>'; return; }
+  el.innerHTML = lista.map(p => `
+    <div class="parte-card ${p['ACERA/CALZADA']==='C'?'calzada':''}">
+      <div class="parte-top">
+        <div class="parte-dir">${p.VIA} ${p.DIRRECION} ${p['nº']?'nº '+p['nº']:''}</div>
+        <div class="parte-fecha">${p['FECHA ACTUACION']||''}</div>
+      </div>
+      <div class="parte-info">${p.DISTRITO}${p.SITUACION?' · '+p.SITUACION:''}</div>
+      <div class="badges">
+        <span class="badge ${p['ACERA/CALZADA']==='A'?'badge-acera':'badge-calzada'}">${p['ACERA/CALZADA']==='A'?'Acera':'Calzada'}</span>
+        <span class="badge badge-equipo">${p.EQUIPO||''}</span>
+        <span class="badge badge-material">${p.MATERIAL||''}</span>
+        ${p['TOTAL M2 ACERA']?'<span class="badge badge-material">'+p['TOTAL M2 ACERA']+' m²</span>':''}
+        ${p['TOTAL ML BORDILLO']?'<span class="badge badge-material">'+p['TOTAL ML BORDILLO']+' ml</span>':''}
+      </div>
+      ${p.OBSERVACIONES?'<div style="font-size:12px;color:#6b7280;margin-top:6px;font-style:italic">'+p.OBSERVACIONES+'</div>':''}
+    </div>`).join('');
+}
+
+window.renderAdmin = function() {
+  const filtro = document.getElementById('adm-filtro').value;
+  const lista = filtro ? todosPartes.filter(p => p.EQUIPO === filtro) : todosPartes;
+  const el = document.getElementById('admin-list');
+  if (lista.length === 0) { el.innerHTML = '<div class="empty"><div class="empty-icon">📭</div><p>No hay partes</p></div>'; return; }
+  el.innerHTML = lista.map(p => `
+    <div class="parte-card ${p['ACERA/CALZADA']==='C'?'calzada':''}">
+      <button class="delete-btn" onclick="borrarParte('${p.id}')" title="Borrar parte">🗑</button>
+      <div class="parte-top">
+        <div class="parte-dir">${p.VIA} ${p.DIRRECION} ${p['nº']?'nº '+p['nº']:''}</div>
+        <div class="parte-fecha">${p['FECHA ACTUACION']||''}</div>
+      </div>
+      <div class="parte-info">${p.DISTRITO}${p.SITUACION?' · '+p.SITUACION:''}</div>
+      <div class="badges">
+        <span class="badge ${p['ACERA/CALZADA']==='A'?'badge-acera':'badge-calzada'}">${p['ACERA/CALZADA']==='A'?'Acera':'Calzada'}</span>
+        <span class="badge badge-equipo">${p.EQUIPO||''}</span>
+        <span class="badge badge-material">${p.MATERIAL||''}</span>
+        ${p['TOTAL M2 ACERA']?'<span class="badge badge-material">'+p['TOTAL M2 ACERA']+' m²</span>':''}
+        ${p['TOTAL ML BORDILLO']?'<span class="badge badge-material">'+p['TOTAL ML BORDILLO']+' ml</span>':''}
+      </div>
+      ${p.OBSERVACIONES?'<div style="font-size:12px;color:#6b7280;margin-top:6px;font-style:italic">'+p.OBSERVACIONES+'</div>':''}
+    </div>`).join('');
+}
+
+window.borrarParte = async function(id) {
+  if (!confirm('¿Borrar este parte?')) return;
+  try { await deleteDoc(doc(db, 'partes', id)); toast('Parte borrado'); }
+  catch(e) { toast('Error al borrar', 'error'); }
+}
+
+window.descargarExcel = function() {
+  if (todosPartes.length === 0) { toast('No hay partes para descargar', 'error'); return; }
+  const filtro = document.getElementById('adm-filtro').value;
+  const lista = filtro ? todosPartes.filter(p => p.EQUIPO === filtro) : todosPartes;
+  const cols = ['FECHA ACTUACION','EQUIPO','ACERA/CALZADA','DISTRITO','VIA','DIRRECION','nº','SITUACION','TOTAL M2 ACERA','TOTAL ML BORDILLO','AGLOMERADO','OTROS','MATERIAL','OBSERVACIONES'];
+  const rows = [cols, ...lista.map(p => cols.map(c => p[c]||''))];
+  const csv = rows.map(r => r.map(v => '"'+String(v).replace(/"/g,'""')+'"').join(',')).join('\n');
+  const blob = new Blob(['\uFEFF'+csv], {type:'text/csv;charset=utf-8'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'Partes_'+hoyStr()+'.csv';
+  a.click();
+  toast('✅ Archivo descargado');
+}
+</script>
+
+
+</body></html>
